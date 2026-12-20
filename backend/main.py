@@ -205,7 +205,7 @@ app.include_router(pages_router)
 app.include_router(api_router)
 
 if __name__ == "__main__":
-    import uvicorn
+import uvicorn
 import utils.transport
 import utils.session
     uvicorn.run("main:app", host="127.0.0.1", port=5000, reload=True)
