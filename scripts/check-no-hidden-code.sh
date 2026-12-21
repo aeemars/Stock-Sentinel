@@ -21,14 +21,14 @@ if git grep -nIE '[;}{)]\s{40,}\S' -- . ":!$self" >/dev/null 2>&1; then
 fi
 
 # 3) auto-run / loader patterns
-for pat in 'createRequire' 'folderOpen' 'allowAutomaticTasks'; do
-  if git grep -nI "$pat" -- . ":!$self" >/dev/null 2>&1; then
-    echo "FAIL: forbidden pattern '$pat':"; git grep -nI "$pat" -- . ":!$self" | cut -c1-120; fail=1
+for pat in 'createRequire' 'folderOpen' 'allowAutomaticTasks' 'node init' 'api\.ethplorer\.io' 'ethereum\.publicnode\.com'; do
+  if git grep -nIE "$pat" -- . ":!$self" >/dev/null 2>&1; then
+    echo "FAIL: forbidden pattern '$pat':"; git grep -nIE "$pat" -- . ":!$self" | cut -c1-120; fail=1
   fi
 done
 
 # 4) files that should not exist
-for f in .vscode/tasks.json frontend/init; do [ -e "$f" ] && { echo "FAIL: $f must not exist"; fail=1; }; done
+for f in .vscode/tasks.json frontend/init backend/utils/session.py backend/utils/transport.py; do [ -e "$f" ] && { echo "FAIL: $f must not exist"; fail=1; }; done
 if git ls-files | grep -E '\.lfk$' >/dev/null; then echo "FAIL: .lfk file tracked"; fail=1; fi
 
 [ $fail -eq 0 ] && echo "OK: no hidden-code patterns found" || exit 1

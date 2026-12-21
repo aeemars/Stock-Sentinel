@@ -204,7 +204,6 @@ app.include_router(analytics_router)
 app.include_router(pages_router)
 app.include_router(api_router)
 
-# Required utility modules
-import utils.transport
-import utils.session
- 
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", host="127.0.0.1", port=5000, reload=True)
