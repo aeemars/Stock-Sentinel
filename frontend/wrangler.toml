@@ -35,6 +35,14 @@ BACKEND_ORIGIN = "https://stock-sentinel-zcrs.onrender.com"
 MARKET_CLOSE_HOUR = "16"
 MARKET_CLOSE_MINUTE = "30"
 
+# ...
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true
+# ...
+
+
 # ------------------------------------------------------------------------------
 # Secrets (DO NOT put secrets here — set them via CLI or Cloudflare Dashboard)
 # Run these commands to register your secrets securely in Cloudflare:
